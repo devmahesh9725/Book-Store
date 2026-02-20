@@ -39,3 +39,18 @@ app.use("/user", userRoute);
 app.listen(PORT, () => {
     console.log(`Server is listening on port ${PORT}`);
 });
+
+
+
+
+const price = 100;
+
+if (price > 50) {
+    price = 200;  
+} else {
+    console.log("Cheap");
+}
+
+while (true) {
+    console.log("Running");  
+}
