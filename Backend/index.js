@@ -15,6 +15,7 @@ dotenv.config();
 
 const PORT = process.env.PORT || 4000;
 const URI = process.env.MongoDBURI;
+const URI = process.env.MongoDBURI;
 
 // connect to mongoDB
 try {
@@ -23,7 +24,11 @@ try {
         useUnifiedTopology: true,
     });
     console.log("Connected to mongoDB");
+    console.log("Connected to mongoDB");
+    console.log("Connected to mongoDB");
 } catch (error) {
+    console.log("Error: ", error);
+    console.log("Error: ", error);
     console.log("Error: ", error);
 }
 
