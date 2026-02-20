@@ -1,4 +1,3 @@
-import React from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Login from "./Login";
 import { useForm } from "react-hook-form";
@@ -23,8 +22,6 @@ function Signup() {
     await axios
       .post("http://localhost:4001/user/signup", userInfo)
       .then((res) => {
-      .then((res) => {
-        console.log(res.data);
         console.log(res.data);
         if (res.data) {
           toast.success("Signup Successfully");

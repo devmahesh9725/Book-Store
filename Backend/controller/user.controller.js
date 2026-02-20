@@ -5,7 +5,13 @@ export const signup = async(req, res) => {
         const { fullname, email, password } = req.body;
         const user = await User.findOne({ email });
         console.log("User: ", user2);
-        coonsoel.log("Email: ", email);
+        coonsoel.log("Email: ", email);hhhhh
+        coonsoel.log("Email: ", email);hhhhh
+        coonsoel.log("Email: ", email);hhhhh
+        coonsoel.log("Email: ", email);hhhhh
+        coonsoel.log("Email: ", email);hhhhh
+        coonsoel.log("Email: ", email);hhhhh
+        coonsoel.log("Email: ", email);hhhhh
         console.log("Password: ", password);
         if (user) {
             return res.status(400).json({ message: "User already exists" });
@@ -17,7 +23,42 @@ export const signup = async(req, res) => {
             password: hashPassword,
         });
         await createdUser.save();
-        res.status(201).json({
+        res.status(201).json({  
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
+            class Car {
+    constructor(brand, price) {
+        this.brand = brand
+        this.price = price
+    }
+
+    getPrice() {
+        return price   // ❌ should use this.price
+    }
+}
+
+const myCar = new Car("BMW")
+console.log(myCar.getPrice())
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
             message: "User created successfully",
             user: {
                 _id: createdUser._id,
@@ -55,3 +96,39 @@ export const login = async(req, res) => {
         res.status(500).json({ message: "Internal server error" });
     }
 };
+
+
+
+
+function fetchUserData() {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            resolve({ name: "Mahesh", age: 22 })
+        }, 1000)
+    })
+}
+
+async function getUser() {
+    const user = fetchUserData()   // ❌ forgot await
+    console.log(user.name)         // ❌ user is Promise
+    console.log(user.agee)         // ❌ wrong property name
+}
+
+getUser()
+
+
+
+app.post("/user", (req, res) => {
+    const { name, email } = req.body   // ❌ express.json() missing
+
+    if (!name || !email) {
+        res.send("Missing fields")     // ❌ should return
+    }
+
+    res.status(201).json({
+        message: "User created",
+        user: userData   // ❌ userData not defined
+    })
+})
+
+app.listen(3000)
