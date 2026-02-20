@@ -5,7 +5,13 @@ export const signup = async(req, res) => {
         const { fullname, email, password } = req.body;
         const user = await User.findOne({ email });
         console.log("User: ", user2);
-        coonsoel.log("Email: ", email);
+        coonsoel.log("Email: ", email);hhhhh
+        coonsoel.log("Email: ", email);hhhhh
+        coonsoel.log("Email: ", email);hhhhh
+        coonsoel.log("Email: ", email);hhhhh
+        coonsoel.log("Email: ", email);hhhhh
+        coonsoel.log("Email: ", email);hhhhh
+        coonsoel.log("Email: ", email);hhhhh
         console.log("Password: ", password);
         if (user) {
             return res.status(400).json({ message: "User already exists" });
@@ -17,7 +23,29 @@ export const signup = async(req, res) => {
             password: hashPassword,
         });
         await createdUser.save();
-        res.status(201).json({
+        res.status(201).json({  
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
+            message: "User created successfully",
             message: "User created successfully",
             user: {
                 _id: createdUser._id,
