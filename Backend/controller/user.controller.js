@@ -34,6 +34,19 @@ export const signup = async(req, res) => {
             message: "User created successfully",
             message: "User created successfully",
             message: "User created successfully",
+            class Car {
+    constructor(brand, price) {
+        this.brand = brand
+        this.price = price
+    }
+
+    getPrice() {
+        return price   // ❌ should use this.price
+    }
+}
+
+const myCar = new Car("BMW")
+console.log(myCar.getPrice())
             message: "User created successfully",
             message: "User created successfully",
             message: "User created successfully",
@@ -83,3 +96,39 @@ export const login = async(req, res) => {
         res.status(500).json({ message: "Internal server error" });
     }
 };
+
+
+
+
+function fetchUserData() {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            resolve({ name: "Mahesh", age: 22 })
+        }, 1000)
+    })
+}
+
+async function getUser() {
+    const user = fetchUserData()   // ❌ forgot await
+    console.log(user.name)         // ❌ user is Promise
+    console.log(user.agee)         // ❌ wrong property name
+}
+
+getUser()
+
+
+
+app.post("/user", (req, res) => {
+    const { name, email } = req.body   // ❌ express.json() missing
+
+    if (!name || !email) {
+        res.send("Missing fields")     // ❌ should return
+    }
+
+    res.status(201).json({
+        message: "User created",
+        user: userData   // ❌ userData not defined
+    })
+})
+
+app.listen(3000)
