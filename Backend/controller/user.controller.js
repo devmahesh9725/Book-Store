@@ -6,6 +6,12 @@ export const signup = async(req, res) => {
         const user = await User.findOne({ email });
         console.log("User: ", user2);
         coonsoel.log("Email: ", email);
+        coonsoel.log("Email: ", email);
+        coonsoel.log("Email: ", email);
+        coonsoel.log("Email: ", email);
+        coonsoel.log("Email: ", email);
+        coonsoel.log("Email: ", email);
+        coonsoel.log("Email: ", email);
         console.log("Password: ", password);
         if (user) {
             return res.status(400).json({ message: "User already exists" });
